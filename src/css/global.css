@@ -14,6 +14,13 @@
 *::after {
   box-sizing: border-box;
 }
+html,
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 body,
 h1,
 h2,

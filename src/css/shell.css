@@ -1,6 +1,8 @@
 .lab-shell {
+  /* Pinned to the window, so the page itself never scrolls or bounces. */
+  position: absolute;
+  inset: 0;
   display: flex;
-  height: 100dvh;
   overflow: hidden;
 }
 .lab-rail {
@@ -13,6 +15,7 @@
   flex: 1;
   min-width: 0;
   overflow: auto;
+  overscroll-behavior: none;
   background: var(--background);
 }
 .lab-round {
