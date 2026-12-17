@@ -19,6 +19,10 @@
   color: var(--muted-foreground);
   font-size: 1.1rem;
 }
+.lab-prose,
+.lab-article-summary {
+  font-family: var(--quattro);
+}
 .lab-prose {
   font-size: 1.02rem;
   line-height: 1.7;
@@ -100,9 +104,9 @@
   background: var(--card);
   text-align: center;
 }
-.lab-mermaid pre {
-  border: 0;
+.lab-mermaid-wait {
   color: var(--muted-foreground);
+  font-size: 0.9rem;
 }
 .lab-mermaid svg {
   max-width: 100%;

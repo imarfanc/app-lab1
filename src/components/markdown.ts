@@ -56,7 +56,7 @@ export function render(body: string, shiki?: Highlighter) {
     renderer: {
       code({ text, lang }: Tokens.Code) {
         if (lang === "mermaid")
-          return `<figure class="lab-mermaid" data-src="${escape(text)}"><pre>${escape(text)}</pre></figure>`;
+          return `<figure class="lab-mermaid" data-src="${escape(text)}" role="img" aria-label="Diagram"><span class="lab-mermaid-wait">Drawing the diagram…</span></figure>`;
         if (shiki && lang && shiki.getLoadedLanguages().includes(lang))
           return shiki.codeToHtml(text, {
             lang,

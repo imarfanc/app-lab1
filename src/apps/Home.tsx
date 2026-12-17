@@ -75,9 +75,26 @@ function Sky() {
     let cancelled = false;
     import("three").then((THREE) => {
       if (cancelled) return;
-      const css = getComputedStyle(document.documentElement);
-      const color = (name: string) => new THREE.Color(css.getPropertyValue(name).trim() || "#888");
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      // Three.js can't read oklch(), so let a 1-pixel canvas turn the theme color into RGB.
+      const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+      const rgb = (name: string) => {
+        const css = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        probe.clearRect(0, 0, 1, 1);
+        probe.fillStyle = "#888";
+        probe.fillStyle = css || "#888";
+        probe.fillRect(0, 0, 1, 1);
+        const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+        return `rgb(${r}, ${g}, ${b})`;
+      };
+      const color = (name: string) => new THREE.Color(rgb(name));
+      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch {
+        // No WebGL here: leave the sky out rather than show an empty box.
+        el.hidden = true;
+        return;
+      }
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       el.appendChild(renderer.domElement);
       const scene = new THREE.Scene();
@@ -132,9 +149,8 @@ function Sky() {
       tick();
       // Follow the theme's colors when it changes.
       const recolor = new MutationObserver(() => {
-        const next = getComputedStyle(document.documentElement);
-        ring.material.color.set(next.getPropertyValue("--primary").trim());
-        dots.material.color.set(next.getPropertyValue("--muted-foreground").trim());
+        ring.material.color.set(rgb("--primary"));
+        dots.material.color.set(rgb("--muted-foreground"));
         if (still) renderer.render(scene, camera);
       });
       recolor.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

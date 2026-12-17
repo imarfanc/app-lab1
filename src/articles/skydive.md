@@ -57,7 +57,7 @@ These are vendor results. DataCamp points out that OpenAI hasn't published an ac
 
 ## Who can use it
 
-| | |
+| What | Details |
 | --- | --- |
 | Computer | Macs only, in the ChatGPT desktop app. Windows is coming "soon". |
 | Plans | ChatGPT Pro outside the EEA, the UK and Switzerland, and Business Premium everywhere |
