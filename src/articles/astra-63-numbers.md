@@ -32,7 +32,7 @@ $$
 \text{cost} = \frac{8\,i + 0.40\,c + 40\,o}{1{,}000{,}000}\ \text{dollars}
 $$
 
-For example, a 100,000-token prompt with a 10,000-token answer costs $\$0.80 + \$0.40 = \$1.20$. Output tokens cost five times as much as input, which is why persistent mode, with its long runs, can add up.
+For example, a 100,000-token prompt with a 10,000-token answer costs $0.80 + $0.40 = $1.20. Output tokens cost five times as much as input, which is why persistent mode, with its long runs, can add up.
 
 Artificial Analysis gives a blended rate of **$5.88 per 1M tokens**, assuming 7 parts cached input to 2 parts input to 1 part output, and **$6.13** per task in its intelligence index at Max effort.
 

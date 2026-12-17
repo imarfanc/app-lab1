@@ -74,7 +74,7 @@ export function Shell() {
     <ConfigProvider
       theme={{
         algorithm: dark ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm,
-        token: { fontFamily: "var(--quattro)", colorPrimary: dark ? "#8fb3e0" : "#4c6a92" },
+        token: { fontFamily: "var(--system)", colorPrimary: dark ? "#8fb3e0" : "#4c6a92" },
       }}
     >
       <div className="lab-shell">

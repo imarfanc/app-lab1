@@ -47,7 +47,8 @@ export function render(body: string, shiki?: Highlighter) {
         level: "inline",
         start: (src) => src.indexOf("$"),
         tokenizer(src) {
-          const m = /^\$([^$\n]+?)\$/.exec(src);
+          // Not "$5" or "$ ": a dollar amount isn't math.
+          const m = /^\$(?![\d\s])([^$\n]+?)\$/.exec(src);
           if (m) return { type: "mathInline", raw: m[0], text: m[1] };
         },
         renderer: (t) => math((t as Tokens.Generic).text, false),
