@@ -1,0 +1,77 @@
+.lab-sky {
+  height: 150px;
+  margin: -12px -8px 12px;
+  border-radius: var(--radius);
+  background: radial-gradient(80% 120% at 50% 0%, color-mix(in oklab, var(--glow-1) 14%, transparent), transparent);
+}
+.lab-sky canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lab-home-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.lab-home-bar .lab-page-title {
+  margin: 0;
+}
+.lab-home-filter {
+  max-width: 290px;
+}
+.lab-home-section {
+  margin-top: 22px;
+}
+.lab-home-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+.lab-home-section h2 .lab-icon {
+  color: var(--tone);
+}
+.lab-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+.lab-card {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--foreground);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.lab-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 50%, var(--border));
+}
+.lab-card strong {
+  display: block;
+  font-size: 0.92rem;
+}
+.lab-card > span:last-child > span {
+  color: var(--muted-foreground);
+}
+.lab-card-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: color-mix(in oklab, currentColor 12%, transparent);
+}
+.lab-empty {
+  margin-top: 24px;
+  color: var(--muted-foreground);
+}

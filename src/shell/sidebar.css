@@ -1,0 +1,164 @@
+.lab-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sidebar);
+  color: var(--foreground);
+}
+/* Soft lights behind the glass, like cf6's backdrops. */
+.lab-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 10% 100%, color-mix(in oklab, var(--glow-1) 22%, transparent), transparent),
+    radial-gradient(50% 35% at 90% 60%, color-mix(in oklab, var(--glow-2) 14%, transparent), transparent),
+    radial-gradient(45% 30% at 30% 0%, color-mix(in oklab, var(--glow-3) 12%, transparent), transparent);
+}
+.lab-side > * {
+  position: relative;
+  z-index: 1;
+}
+.lab-side-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 10px 14px;
+}
+.lab-brand {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.lab-brand .lab-icon {
+  color: var(--primary);
+}
+.lab-ghost {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--foreground);
+}
+.lab-ghost:hover {
+  background: var(--accent);
+}
+.lab-side-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 12px 8px;
+  padding: 6px 4px;
+  border-bottom: 2px solid var(--foreground);
+  width: fit-content;
+  font-size: 0.85rem;
+}
+.lab-side-label span {
+  color: var(--muted-foreground);
+}
+.lab-side-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 8px 16px;
+}
+.lab-side-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: start;
+}
+.lab-folder-row:hover {
+  background: var(--accent);
+}
+.lab-tile {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+.lab-folder-name {
+  flex: 1;
+}
+.lab-count {
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.lab-chevron {
+  transition: rotate 0.15s;
+}
+.lab-folder[data-open="true"] .lab-chevron {
+  rotate: 180deg;
+}
+.lab-folder-apps {
+  margin-inline-start: 16px !important;
+  padding-inline-start: 8px !important;
+  border-inline-start: 1px solid var(--border);
+}
+.lab-app-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  margin: 2px 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--foreground);
+  text-decoration: none;
+}
+.lab-app-row:hover {
+  background: var(--accent);
+}
+.lab-app-row[aria-current="page"] {
+  background: var(--here);
+  color: var(--here-foreground);
+}
+.lab-app-row span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lab-side-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--glow-2) 14%, var(--sidebar)),
+    color-mix(in oklab, var(--glow-3) 10%, var(--sidebar))
+  );
+}
+.lab-side-foot .lab-grow {
+  flex: 1;
+}
+.lab-version {
+  color: var(--muted-foreground);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}

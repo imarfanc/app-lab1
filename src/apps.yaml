@@ -1,0 +1,39 @@
+# Every app in the sidebar. One folder per section, in this order.
+name: app-lab1
+sections:
+  - id: main
+    name: main
+    icon: home
+    apps:
+      - id: home
+        name: Home
+        icon: home
+        description: Every app in the lab, as cards.
+  - id: learn
+    name: learn
+    icon: book
+    apps:
+      - id: skydive
+        name: Skydive explained
+        icon: parachute
+        description: OpenAI's agent that works your Mac while you watch.
+      - id: skydive-safety
+        name: Skydive safety and limits
+        icon: shield
+        description: How you stay in control, and what it keeps.
+      - id: astra-63
+        name: GPT-6.3 Astra explained
+        icon: sparkle
+        description: OpenAI's flagship model from December 2026.
+      - id: astra-63-numbers
+        name: Astra 6.3 in numbers
+        icon: chart
+        description: Benchmarks, prices and effort levels.
+  - id: meta
+    name: meta
+    icon: flask
+    apps:
+      - id: about
+        name: About
+        icon: info
+        description: What app-lab1 is and how it's built.

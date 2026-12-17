@@ -1,0 +1,47 @@
+/* Two themes, cool gray and slate blue like cf6's nord, and a dark one to match. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: oklch(95.1% 0.007 260.7);
+  --card: oklch(98.5% 0.004 260);
+  --sidebar: oklch(93.3% 0.01 261.8);
+  --muted: oklch(91.5% 0.013 262);
+  --border: oklch(86% 0.018 262.7);
+  --foreground: oklch(32.4% 0.022 264.2);
+  --muted-foreground: oklch(47% 0.03 262);
+  --primary: oklch(47% 0.085 254);
+  --primary-foreground: oklch(98.5% 0.004 260);
+  --here: oklch(45% 0.03 262);
+  --here-foreground: oklch(98.5% 0.004 260);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: oklch(22% 0.015 262);
+  --card: oklch(26% 0.017 262);
+  --sidebar: oklch(24.5% 0.016 262);
+  --muted: oklch(30% 0.02 262);
+  --border: oklch(36% 0.022 262);
+  --foreground: oklch(92% 0.01 262);
+  --muted-foreground: oklch(72% 0.02 262);
+  --primary: oklch(76% 0.09 245);
+  --primary-foreground: oklch(22% 0.015 262);
+  --here: oklch(80% 0.04 255);
+  --here-foreground: oklch(22% 0.015 262);
+}
+:root {
+  --radius: 0.625rem;
+  --accent: color-mix(in oklab, var(--foreground) 8%, var(--sidebar));
+  --focus: color-mix(in oklab, var(--primary) 55%, transparent);
+  --glow-1: oklch(from var(--primary) 0.7 0.12 h);
+  --glow-2: oklch(from var(--primary) 0.68 0.13 calc(h + 130));
+  --glow-3: oklch(from var(--primary) 0.72 0.12 calc(h + 60));
+  /* Section colors for icons. */
+  --tone-main: oklch(55% 0.08 250);
+  --tone-learn: oklch(58% 0.12 150);
+  --tone-meta: oklch(58% 0.12 330);
+}
+[data-theme="dark"] {
+  --tone-main: oklch(75% 0.08 250);
+  --tone-learn: oklch(78% 0.12 150);
+  --tone-meta: oklch(78% 0.1 330);
+}

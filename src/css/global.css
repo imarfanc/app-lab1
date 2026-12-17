@@ -1,0 +1,58 @@
+:root {
+  --mono: "iA Writer Mono", ui-monospace, monospace;
+  --quattro: "iA Writer Quattro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family: var(--quattro);
+  color: var(--foreground);
+  background: var(--background);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+a {
+  color: var(--primary);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+code,
+pre,
+kbd {
+  font-family: var(--mono);
+}
+.lab-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+.lab-icon svg {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,65 @@
+.lab-shell {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+.lab-rail {
+  flex: none;
+  width: 280px;
+  height: 100%;
+  border-inline-end: 1px solid var(--border);
+}
+.lab-work {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: var(--background);
+}
+.lab-round {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px color-mix(in oklab, black 16%, transparent);
+}
+.lab-round:hover {
+  background: var(--muted);
+}
+.lab-skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lab-skip:focus {
+  position: fixed;
+  z-index: 100;
+  inset: 10px auto auto 10px;
+  padding: 10px;
+  background: var(--card);
+}
+.lab-page {
+  max-width: 1100px;
+  padding: 28px 24px 80px;
+}
+.lab-page-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+.lab-page-title small {
+  color: var(--muted-foreground);
+  font-size: 1.05rem;
+  font-weight: 400;
+}
